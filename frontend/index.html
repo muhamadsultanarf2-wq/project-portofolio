@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muhammad Sultan Arif | Web Developer & Network Engineer</title>
+    <meta name="description" content="Portfolio profesional Muhammad Sultan Arif - Mahasiswa Informatika dengan spesialisasi Web Development, Network Engineering, dan Cybersecurity - Open to Internship">
+    <meta name="keywords" content="Muhammad Sultan Arif, Web Developer, Network Engineer, Cybersecurity, Portfolio, Informatika, Internship, Magang">
+    <meta property="og:title" content="Muhammad Sultan Arif | Portfolio - Open to Internship">
+    <meta property="og:description" content="Web Developer & Network Engineer Portfolio - Looking for Internship">
+    <meta property="og:type" content="website">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- ===== RECAPTCHA V3 ===== -->
+    <script src="https://www.google.com/recaptcha/api.js?render=6Leje18tAAAAAI8EEjINPmpQF204KPrX8wGI6OfV"></script>
+</head>
+<body>
+
+    <!-- ===== PRELOADER ===== -->
+    <div class="preloader" id="preloader">
+        <div class="preloader-inner">
+            <div class="preloader-ring"></div>
+            <span class="preloader-text">Loading...</span>
+        </div>
+    </div>
+
+    <!-- ===== MOUSE SPOTLIGHT ===== -->
+    <div class="spotlight" id="spotlight"></div>
+
+    <!-- ===== SCROLL PROGRESS ===== -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar" id="navbar">
+        <div class="navbar-container">
+            <div class="nav-links" id="navLinks">
+                <a href="#hero" class="active">Home</a>
+                <a href="#about">About</a>
+                <a href="#techstack">Tech Stack</a>
+                <a href="#experience">Experience</a>
+                <a href="#projects">Projects</a>
+                <a href="#certificates">Certificates</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <div class="nav-actions">
+                <a href="#contact" class="nav-cta">
+                    <i class="fas fa-briefcase"></i> Contact Me
+                </a>
+                <button class="nav-mobile-toggle" id="mobileToggle">
+                    <i class="fas fa-bars" id="mobileIcon"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===== MOBILE MENU ===== -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="#hero" onclick="closeMobile()">Home</a>
+        <a href="#about" onclick="closeMobile()">About</a>
+        <a href="#techstack" onclick="closeMobile()">Tech Stack</a>
+        <a href="#experience" onclick="closeMobile()">Experience</a>
+        <a href="#projects" onclick="closeMobile()">Projects</a>
+        <a href="#certificates" onclick="closeMobile()">Certificates</a>
+        <a href="#contact" onclick="closeMobile()">Contact</a>
+    </div>
+
+    <!-- ===== HERO SECTION ===== -->
+    <section class="hero section" id="hero">
+        <div class="hero-container">
+            <!-- TEKS DI KIRI -->
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <span class="badge-dot"></span>
+                    🔴Still Finding the path. Already Building the way
+                </div>
+                
+                <div class="hero-typing-wrapper">
+                    <span class="typing-label">👋☺️</span>
+                    <span class="typing-text" id="typed"></span>
+                </div>
+
+                <h1 class="hero-title">
+                    <span class="gradient-text">Muhammad Sultan Arif</span>
+                </h1>
+
+                <p class="hero-headline">Understanding Technology. Securing What Matters.</p>
+
+                <p class="hero-sub">Strengthening expertise in Cyber Security, Networking, and Artificial Intelligence through hands-on labs, certifications, and real-world projects.
+                </p>
+
+                <div class="hero-btns">
+                    <a href="#projects" class="btn-primary">
+                        <i class="fas fa-rocket"></i> View Projects
+                    </a>
+                    <a href="#contact" class="btn-secondary">
+                        <i class="fas fa-paper-plane"></i> Hire Me for Internship
+                    </a>
+                </div>
+
+                <div class="hero-socials">
+                    <a href="https://github.com/muhamadsultanarf2-wq" target="_blank" class="hero-social"><i class="fab fa-github"></i></a>
+                    <a href="https://www.linkedin.com/in/muhammad-sultan-arif-324a1532b" target="_blank" class="hero-social"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="https://instagram.com/sltanrf_" target="_blank" class="hero-social"><i class="fab fa-instagram"></i></a>
+                    <a href="mailto:muhammadsultanar2@gmail.com" class="hero-social"><i class="fas fa-envelope"></i></a>
+                </div>
+            </div>
+
+            <!-- FOTO DI KANAN -->
+            <div class="hero-visual">
+                <div class="hero-photo-wrapper">
+                    <div class="photo-glow"></div>
+                    <div class="photo-border-glow"></div>
+                    <div class="photo-frame">
+                        <img src="images/profile.png" alt="Muhammad Sultan Arif" class="hero-photo">
+                        <div class="torn-paper-effect"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="hero-scroll">
+            <span>Scroll</span>
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- ===== ABOUT SECTION ===== -->
+    <section class="section" id="about">
+        <div class="container">
+            <div class="section-label">Tentang Saya</div>
+            <h2 class="section-title">Tentang <span class="gradient-text">Saya</span></h2>
+            <p class="section-desc">Mahasiswa Teknik Informatika dengan semangat belajar tinggi di bidang teknologi digital.</p>
+            <div class="about-grid">
+                <div class="about-card glass">
+                    <div class="about-icon"><i class="fas fa-user"></i></div>
+                    <h3>Tentang Saya</h3>
+                    <p>Mahasiswa S1 Teknik Informatika Universitas Muhammadiyah Jakarta dengan latar belakang Teknik Komputer dan Jaringan. Memiliki ketertarikan pada Cyber Security, Networking, dan Artificial Intelligence, serta aktif mengembangkan kemampuan melalui pembelajaran dan berbagai proyek teknologi. Saat ini berfokus memperkuat pemahaman di bidang sistem, jaringan komputer, keamanan informasi, dan teknologi kecerdasan buatan.</p>
+                </div>
+                <div class="about-card glass">
+                    <div class="about-icon"><i class="fas fa-graduation-cap"></i></div>
+                    <h3>Pendidikan</h3>
+                    <p><strong>2023 - Sekarang</strong><br>Universitas Muhammadiyah Jakarta - S1 Teknik Informatika</p>
+                    <p><strong>2020 - 2023</strong><br>SMK Global Prima Islamic - TKJ (86.07)</p>
+                </div>
+                <div class="about-card glass">
+                    <div class="about-icon"><i class="fas fa-bullseye"></i></div>
+                    <h3>Career Goals</h3>
+                    <p>Membangun karier di bidang Cyber Security dan Networking dengan mengembangkan kompetensi dalam keamanan sistem, jaringan komputer, dan infrastruktur teknologi. Seiring perkembangan teknologi, saya juga berkomitmen untuk mempelajari Artificial Intelligence serta memahami penerapannya dalam mendukung pengembangan keamanan dan infrastruktur teknologi di masa depan.</p>
+                </div>
+                <div class="about-card glass">
+                    <div class="about-icon"><i class="fas fa-info-circle"></i></div>
+                    <h3>Quick Facts</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Bekasi, Indonesia</p>
+                    <p><i class="fas fa-university"></i> Universitas Muhammadiyah Jakarta</p>
+                    <p><i class="fas fa-book"></i> Teknik Informatika</p>
+                    <p><i class="fas fa-briefcase"></i> <strong style="color:var(--primary);">🔴 Open to Internship</strong></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== TECH STACK SECTION ===== -->
+    <section class="section" id="techstack">
+        <div class="container">
+            <div class="section-label">Tech Stack</div>
+            <h2 class="section-title">Technology <span class="gradient-text">Stack</span></h2>
+            <p class="section-desc">Teknologi dan tools yang saya kuasai untuk membangun solusi digital.</p>
+            <div class="skills-grid-modern" id="skillsGrid"></div>
+        </div>
+    </section>
+
+    <!-- ===== EXPERIENCE SECTION ===== -->
+<section class="section" id="experience">
+    <div class="container">
+        <div class="section-label">Pengalaman</div>
+        <h2 class="section-title">My <span class="gradient-text">Journey</span></h2>
+        <p class="section-desc">From learning the fundamentals to building practical experience through education, certifications, and real-world projects in Cyber Security, Networking, and Artificial Intelligence.</p>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-date">2020 — 2023</div>
+                <div class="timeline-title">SMK Global Prima Islamic School</div>
+                <div class="timeline-org">Teknik Komputer dan Jaringan (TKJ)</div>
+                <div class="timeline-sub">Lulus pada tahun 2023 dengan mempelajari dasar-dasar jaringan komputer, administrasi sistem, troubleshooting perangkat keras dan lunak, serta dasar keamanan jaringan.</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-date">2022</div>
+                <div class="timeline-title">Praktik Kerja Lapangan (PKL)</div>
+                <div class="timeline-org">Komisi Pemilihan Umum (KPU) Kota Bekasi</div>
+                <div class="timeline-sub">Melaksanakan praktik kerja lapangan dengan membantu administrasi perkantoran, pengelolaan dokumen, pengarsipan, serta rekapitulasi data menggunakan Microsoft Office.</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-date">2023</div>
+                <div class="timeline-title">Uji Kompetensi Keahlian (UKK)</div>
+                <div class="timeline-org">Teknik Komputer dan Jaringan (TKJ)</div>
+                <div class="timeline-sub">Menyelesaikan Uji Kompetensi Keahlian sebagai syarat kelulusan dengan mengimplementasikan kompetensi di bidang jaringan komputer, konfigurasi perangkat jaringan, dan administrasi sistem.</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-date">2023 — Sekarang</div>
+                <div class="timeline-title">Mahasiswa S1 Teknik Informatika</div>
+                <div class="timeline-org">Universitas Muhammadiyah Jakarta</div>
+                <div class="timeline-sub">Berfokus mengembangkan kompetensi di bidang Cyber Security, Networking, Artificial Intelligence, dan Software Development melalui pembelajaran akademik, sertifikasi profesional, laboratorium virtual, serta pengembangan proyek mandiri.</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <!-- ===== PROJECTS SECTION ===== -->
+    <section class="section" id="projects">
+        <div class="container">
+            <div class="section-label">Proyek</div>
+            <h2 class="section-title">Proyek <span class="gradient-text">Unggulan</span></h2>
+            <p class="section-desc">Beberapa proyek yang saya kerjakan untuk mengasah kemampuan dan menyelesaikan permasalahan nyata.</p>
+            <div class="projects-grid" id="projectsGrid"></div>
+        </div>
+    </section>
+
+    <!-- ===== CERTIFICATES SECTION ===== -->
+    <section class="section" id="certificates">
+        <div class="container">
+            <div class="section-label">Sertifikat</div>
+            <h2 class="section-title">Sertifikat <span class="gradient-text">Profesional</span></h2>
+            <p class="section-desc">Bukti komitmen pembelajaran berkelanjutan melalui sertifikasi profesional.</p>
+            <div class="certs-grid" id="certsGrid"></div>
+        </div>
+    </section>
+
+    <!-- ===== CONTACT SECTION ===== -->
+    <section class="section" id="contact">
+        <div class="container">
+            <div class="section-label">Kontak</div>
+            <h2 class="section-title">Let's <span class="gradient-text">Connect</span></h2>
+            <p class="section-desc">Tertarik untuk bekerja sama, berdiskusi, atau menawarkan <strong>kesempatan magang</strong>? Silakan hubungi saya.</p>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <a href="mailto:muhammadsultanar2@gmail.com" class="contact-link glass">
+                        <div class="contact-link-icon"><i class="fas fa-envelope"></i></div>
+                        <div><div class="contact-link-label">Email</div><div class="contact-link-value">muhammadsultanar2@gmail.com</div></div>
+                    </a>
+                    <a href="https://wa.me/6289654873932" target="_blank" class="contact-link glass">
+                        <div class="contact-link-icon"><i class="fab fa-whatsapp"></i></div>
+                        <div><div class="contact-link-label">WhatsApp</div><div class="contact-link-value">+62 896-5487-3932</div></div>
+                    </a>
+                    <a href="https://www.linkedin.com/in/muhammad-sultan-arif-324a1532b" target="_blank" class="contact-link glass">
+                        <div class="contact-link-icon"><i class="fab fa-linkedin-in"></i></div>
+                        <div><div class="contact-link-label">LinkedIn</div><div class="contact-link-value">Muhammad Sultan Arif</div></div>
+                    </a>
+                    <a href="https://github.com/muhamadsultanarf2-wq" target="_blank" class="contact-link glass">
+                        <div class="contact-link-icon"><i class="fab fa-github"></i></div>
+                        <div><div class="contact-link-label">GitHub</div><div class="contact-link-value">muhamadsultanarf2-wq</div></div>
+                    </a>
+                    <a href="https://instagram.com/sltanrf_" target="_blank" class="contact-link glass">
+                        <div class="contact-link-icon"><i class="fab fa-instagram"></i></div>
+                        <div><div class="contact-link-label">Instagram</div><div class="contact-link-value">@sltanrf_</div></div>
+                    </a>
+                </div>
+                <form class="contact-form glass" id="contactForm">
+                    <div id="formStatus" class="form-status"></div>
+                    <input type="text" id="formName" placeholder="Nama Anda" required>
+                    <input type="email" id="formEmail" placeholder="Email Anda" required>
+                    <input type="text" id="formSubject" placeholder="Subject" required>
+                    <textarea id="formMessage" placeholder="Tulis pesan Anda..." required></textarea>
+                    <input type="hidden" id="recaptchaToken" name="recaptchaToken">
+                    <input type="text" id="formWebsite" name="website" style="display:none;" tabindex="-1" autocomplete="off">
+                    <button type="submit" class="btn-primary" id="formSubmit">
+                        <i class="fas fa-paper-plane"></i> Kirim Pesan
+                    </button>
+                    <div style="text-align:center; margin-top: 10px; font-size: 0.7rem; color: var(--text-secondary); opacity:0.6; display: flex; align-items: center; justify-content: center; gap: 6px;">
+                        <i class="fas fa-shield-alt" style="color: var(--primary);"></i>
+                        Protected by reCAPTCHA
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-left">
+                <p class="footer-text">Designed & Developed by <span class="gradient-text">Muhammad Sultan Arif</span></p>
+                <p class="footer-copy">© 2026 All Rights Reserved.</p>
+            </div>
+            <div class="footer-right">
+                <a href="#contact" class="footer-connect">
+                    <i class="fas fa-paper-plane"></i> Let's Connect
+                </a>
+                <button class="back-top" id="backTop">
+                    <i class="fas fa-arrow-up"></i>
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== CHAT WIDGET ===== -->
+    <div class="chat-widget">
+        <div class="chat-panel" id="chatPanel">
+            <div class="chat-header">
+                <div class="chat-avatar">SA</div>
+                <div><div class="chat-header-name">Sultan Arif</div><div class="chat-header-status">● Online</div></div>
+            </div>
+            <div class="chat-body">
+                <p class="chat-msg">Hi 👋 Saya <strong>Muhammad Sultan Arif</strong>, mahasiswa Teknik Informatika yang sedang mencari <strong>kesempatan magang</strong> di bidang:</p>
+                <div class="chat-availability">
+                    <span>💻 Web Developer</span>
+                    <span>🔒 Cyber Security</span>
+                    <span>🌐 Network Engineer</span>
+                </div>
+                <p class="chat-msg" style="margin-top: 12px;">Jika ada peluang, silakan hubungi saya!</p>
+                <div class="chat-options">
+                    <a href="mailto:muhammadsultanar2@gmail.com" class="chat-opt"><i class="fas fa-envelope"></i> Email</a>
+                    <a href="https://www.linkedin.com/in/muhammad-sultan-arif-324a1532b" target="_blank" class="chat-opt"><i class="fab fa-linkedin-in"></i> LinkedIn</a>
+                    <a href="https://wa.me/6289654873932" target="_blank" class="chat-opt"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+                </div>
+            </div>
+        </div>
+        <button class="chat-toggle" id="chatToggle">
+            <i class="fas fa-comment-dots" id="chatIcon"></i>
+        </button>
+    </div>
+
+    <!-- ===== TOAST ===== -->
+    <div class="toast" id="toast">
+        <span class="toast-icon"><i class="fas fa-check-circle"></i></span>
+        <span id="toastMsg"></span>
+    </div>
+
+    <!-- ===== NETWORK PARTICLES ===== -->
+    <canvas id="networkCanvas"></canvas>
+
+    <!-- ===== CERTIFICATE MODAL ===== -->
+    <div class="cert-modal-overlay" id="certModal">
+        <div class="cert-modal">
+            <div class="cert-modal-header">
+                <h3 id="certModalTitle">Sertifikat</h3>
+                <button class="cert-modal-close" onclick="closeCertModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="cert-modal-body">
+                <img id="certModalImage" src="" alt="Sertifikat">
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel | Muhammad Sultan Arif</title>
+    <meta name="robots" content="noindex, nofollow">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        /* ===== ADMIN PAGE SPECIFIC ===== */
+        .admin-page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            background: var(--bg-primary);
+        }
+        
+        .admin-page .admin-container {
+            max-width: 900px;
+            width: 100%;
+        }
+        
+        .admin-page .admin-header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+        
+        .admin-page .admin-header h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        
+        .admin-page .admin-header p {
+            color: var(--text-secondary);
+            margin-top: 4px;
+        }
+        
+        .admin-page .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: color 0.3s;
+            margin-bottom: 16px;
+        }
+        
+        .admin-page .back-link:hover {
+            color: var(--primary);
+        }
+        
+        .admin-login {
+            max-width: 400px;
+            margin: 0 auto;
+            padding: 32px;
+        }
+        
+        .admin-login h3 {
+            text-align: center;
+            margin-bottom: 16px;
+        }
+        
+        .admin-login input {
+            width: 100%;
+            padding: 12px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--glass-border);
+            background: var(--glass-bg);
+            color: var(--text-primary);
+            font-size: 0.875rem;
+            margin-bottom: 12px;
+            outline: none;
+            font-family: inherit;
+        }
+        
+        .admin-login input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.08);
+        }
+        
+        .admin-login .btn-primary {
+            width: 100%;
+            justify-content: center;
+        }
+        
+        .admin-login #loginError {
+            color: #ef4444;
+            margin-top: 8px;
+            text-align: center;
+            display: none;
+        }
+        
+        .stats-grid-admin {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+        
+        .stat-card-admin {
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .stat-card-admin .stat-number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+        
+        .stat-card-admin .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+        
+        .admin-actions {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .admin-actions .logout-btn {
+            border-color: #ef4444;
+            color: #ef4444;
+        }
+        
+        .admin-actions .logout-btn:hover {
+            background: rgba(239, 68, 68, 0.06);
+        }
+        
+        .message-item {
+            padding: 20px;
+            margin-bottom: 12px;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .message-item.unread {
+            border-left-color: var(--accent);
+        }
+        
+        .message-item .message-header {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        
+        .message-item .message-name {
+            font-weight: 600;
+        }
+        
+        .message-item .message-email {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+        
+        .message-item .message-status {
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+        
+        .message-item .message-status.read {
+            color: var(--primary);
+        }
+        
+        .message-item .message-status.unread {
+            color: var(--accent);
+        }
+        
+        .message-item .message-date {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+        
+        .message-item .message-text {
+            margin: 10px 0;
+            color: var(--text-secondary);
+        }
+        
+        .message-item .message-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        
+        .message-item .message-actions .btn-secondary {
+            padding: 6px 14px;
+            font-size: 0.75rem;
+        }
+        
+        .message-item .message-actions .btn-danger {
+            border-color: #ef4444;
+            color: #ef4444;
+        }
+        
+        .message-item .message-actions .btn-danger:hover {
+            background: rgba(239, 68, 68, 0.06);
+        }
+        
+        .empty-message {
+            text-align: center;
+            padding: 40px;
+            color: var(--text-secondary);
+        }
+        
+        @media (max-width: 768px) {
+            .stats-grid-admin {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="admin-page">
+        <div class="admin-container">
+            
+            <!-- Header -->
+            <div class="admin-header">
+                <a href="index.html" class="back-link">
+                    <i class="fas fa-arrow-left"></i> Back to Portfolio
+                </a>
+                <h1>📊 Admin <span class="gradient-text">Panel</span></h1>
+                <p>Kelola semua pesan yang masuk dari pengunjung</p>
+            </div>
+
+            <!-- Login Form -->
+            <div id="adminLogin" class="admin-login glass">
+                <h3>🔐 Login Admin</h3>
+                <input type="text" id="loginUsername" placeholder="Username">
+                <input type="password" id="loginPassword" placeholder="Password">
+                <button onclick="adminLogin()" class="btn-primary">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </button>
+                <div id="loginError"></div>
+            </div>
+
+            <!-- Dashboard -->
+            <div id="adminDashboard" style="display:none;">
+                <div class="stats-grid-admin">
+                    <div class="glass stat-card-admin">
+                        <div class="stat-number" id="statTotal">0</div>
+                        <div class="stat-label">📬 Total Pesan</div>
+                    </div>
+                    <div class="glass stat-card-admin">
+                        <div class="stat-number" id="statUnread">0</div>
+                        <div class="stat-label">🆕 Belum Dibaca</div>
+                    </div>
+                    <div class="glass stat-card-admin">
+                        <div class="stat-number" id="statRead">0</div>
+                        <div class="stat-label">✅ Sudah Dibaca</div>
+                    </div>
+                </div>
+                
+                <div class="admin-actions">
+                    <button onclick="loadMessages()" class="btn-primary">
+                        <i class="fas fa-sync-alt"></i> Refresh
+                    </button>
+                    <button onclick="adminLogout()" class="btn-secondary logout-btn">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+                
+                <div id="messagesList">
+                    <div class="empty-message">⏳ Memuat pesan...</div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // ===== ADMIN LOGIN =====
+        let adminToken = null;
+        const API_URL = 'http://localhost:5000/api';
+
+        function adminLogin() {
+            const username = document.getElementById('loginUsername').value;
+            const password = document.getElementById('loginPassword').value;
+            const errorDiv = document.getElementById('loginError');
+
+            if (!username || !password) {
+                errorDiv.style.display = 'block';
+                errorDiv.textContent = '❌ Username dan password wajib diisi!';
+                return;
+            }
+
+            errorDiv.style.display = 'none';
+
+            fetch(`${API_URL}/auth/login`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ username, password })
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    adminToken = data.token;
+                    document.getElementById('adminLogin').style.display = 'none';
+                    document.getElementById('adminDashboard').style.display = 'block';
+                    showToast('✅ Login berhasil!');
+                    loadMessages();
+                    loadStats();
+                } else {
+                    errorDiv.style.display = 'block';
+                    errorDiv.textContent = '❌ ' + (data.error || 'Login gagal');
+                }
+            })
+            .catch(err => {
+                errorDiv.style.display = 'block';
+                errorDiv.textContent = '❌ Gagal terhubung ke server';
+                console.error(err);
+            });
+        }
+
+        function loadMessages() {
+            if (!adminToken) {
+                showToast('⚠️ Silakan login terlebih dahulu');
+                return;
+            }
+
+            const list = document.getElementById('messagesList');
+            list.innerHTML = '<div class="empty-message">⏳ Memuat pesan...</div>';
+
+            fetch(`${API_URL}/messages`, {
+                headers: { 'Authorization': `Bearer ${adminToken}` }
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    if (data.data.length === 0) {
+                        list.innerHTML = '<div class="empty-message">📭 Belum ada pesan masuk.</div>';
+                        return;
+                    }
+
+                    list.innerHTML = data.data.map(msg => `
+                        <div class="glass message-item ${msg.isRead ? '' : 'unread'}">
+                            <div class="message-header">
+                                <div>
+                                    <span class="message-name">${msg.name}</span>
+                                    <span class="message-email">(${msg.email})</span>
+                                    <span class="message-status ${msg.isRead ? 'read' : 'unread'}">
+                                        ${msg.isRead ? '✅ Dibaca' : '🆕 Belum dibaca'}
+                                    </span>
+                                </div>
+                                <div class="message-date">
+                                    ${new Date(msg.createdAt).toLocaleString('id-ID')}
+                                </div>
+                            </div>
+                            <div class="message-text">${msg.message}</div>
+                            <div class="message-actions">
+                                ${!msg.isRead ? `<button onclick="markAsRead('${msg._id}')" class="btn-secondary">📖 Tandai Dibaca</button>` : ''}
+                                <button onclick="deleteMessage('${msg._id}')" class="btn-secondary btn-danger">🗑️ Hapus</button>
+                            </div>
+                        </div>
+                    `).join('');
+
+                    loadStats();
+                } else {
+                    list.innerHTML = `<div class="empty-message">❌ ${data.error || 'Gagal memuat pesan'}</div>`;
+                }
+            })
+            .catch(err => {
+                list.innerHTML = '<div class="empty-message">❌ Gagal terhubung ke server</div>';
+                console.error(err);
+            });
+        }
+
+        function loadStats() {
+            if (!adminToken) return;
+
+            fetch(`${API_URL}/stats`, {
+                headers: { 'Authorization': `Bearer ${adminToken}` }
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    document.getElementById('statTotal').textContent = data.data.total;
+                    document.getElementById('statUnread').textContent = data.data.unread;
+                    document.getElementById('statRead').textContent = data.data.read;
+                }
+            })
+            .catch(err => console.error('Error loading stats:', err));
+        }
+
+        function markAsRead(id) {
+            if (!adminToken) return;
+
+            fetch(`${API_URL}/messages/${id}/read`, {
+                method: 'PUT',
+                headers: { 'Authorization': `Bearer ${adminToken}` }
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    showToast('✅ Pesan ditandai sudah dibaca');
+                    loadMessages();
+                } else {
+                    showToast('❌ Gagal menandai pesan');
+                }
+            })
+            .catch(err => {
+                showToast('❌ Gagal terhubung ke server');
+                console.error(err);
+            });
+        }
+
+        function deleteMessage(id) {
+            if (!adminToken) return;
+            if (!confirm('Yakin ingin menghapus pesan ini?')) return;
+
+            fetch(`${API_URL}/messages/${id}`, {
+                method: 'DELETE',
+                headers: { 'Authorization': `Bearer ${adminToken}` }
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    showToast('🗑️ Pesan berhasil dihapus');
+                    loadMessages();
+                } else {
+                    showToast('❌ Gagal menghapus pesan');
+                }
+            })
+            .catch(err => {
+                showToast('❌ Gagal terhubung ke server');
+                console.error(err);
+            });
+        }
+
+        function adminLogout() {
+            adminToken = null;
+            document.getElementById('adminLogin').style.display = 'block';
+            document.getElementById('adminDashboard').style.display = 'none';
+            document.getElementById('loginUsername').value = '';
+            document.getElementById('loginPassword').value = '';
+            showToast('👋 Logout berhasil');
+        }
+
+        // ===== TOAST =====
+        function showToast(msg) {
+            const existing = document.querySelector('.admin-toast');
+            if (existing) existing.remove();
+            
+            const toast = document.createElement('div');
+            toast.className = 'admin-toast';
+            toast.innerHTML = `
+                <i class="fas fa-check-circle" style="color: var(--primary);"></i>
+                <span>${msg}</span>
+            `;
+            toast.style.cssText = `
+                position: fixed;
+                top: 24px;
+                right: 24px;
+                padding: 14px 24px;
+                border-radius: var(--radius-sm);
+                background: var(--bg-secondary);
+                border: 1px solid var(--glass-border);
+                box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+                font-size: 0.85rem;
+                font-weight: 500;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                z-index: 999;
+                animation: slideIn 0.3s ease;
+            `;
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateX(100px)';
+                toast.style.transition = 'all 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+    </script>
+
+</body>
+</html>
